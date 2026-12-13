@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dedup-engine"
+version = "0.1.0"
+description = "Adaptive product deduplication and catalog normalization engine"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pint>=0.24",
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "torch",
+    "transformers>=4.40",
+    "sentence-transformers>=5.0",
+    "accelerate",
+    "peft",
+    "huggingface-hub",
+    "pillow",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
